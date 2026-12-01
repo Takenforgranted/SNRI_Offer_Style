@@ -1,0 +1,18 @@
+# ---- 渲染 / 取色等中间产物 ----
+tmp/
+crops/
+*.tmp
+*.bak
+*_before.html
+
+# ---- 系统与编辑器 ----
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+~$*
+
+# ---- 字体源文件（体积大，按需单独管理）----
+*.otf
+*.ttf
