@@ -1,0 +1,49 @@
+%% =====================================================================
+%%  main.tex  --  SNRI 录用函（LaTeX 复刻版）
+%%
+%%  编译：xelatex main.tex ×2      （第一次跑出定位，第二次写入稳定）
+%%  产物：main.pdf  →  1200dpi PNG 见 README
+%%
+%%  下面「可自定义内容」区里的宏，改成你需要的信息后重新编译即可；
+%%  版式、字号、行宽会自动贴合，不需要动 snri_offer.sty。
+%% =====================================================================
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0pt,noheadfoot]{geometry}
+\usepackage{snri_offer}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+%% ======================= 可自定义内容 =======================
+%% --- 文件编号（左侧栏顶部，正文第二段首也会引用） ---
+\newcommand{\OfferCode}{U.C.0114}
+
+%% --- 收件人 ---
+\newcommand{\RecipientName}{Katsuragi Lilja}      % 姓名
+\newcommand{\RecipientTitle}{Pilot}               % 职务（正文会自动转小写）
+\newcommand{\RecipientCity}{Stockholm, Sweden}    % 城市、国家
+\newcommand{\RecipientPostal}{Postal Code: 114514}% 邮编行
+\newcommand{\RecipientRegion}{Earth Sphere}       % 区域
+
+%% --- 称呼 ---
+\newcommand{\Salutation}{Miss. Lilja}             % 抬头称呼
+\newcommand{\Greeting}{Dear \Salutation}          % 正文开头的整句
+
+%% --- 日期 ---
+\newcommand{\ReportDate}{18 January 2027}         % 报到日期
+\newcommand{\ReplyDate}{21 December}              % 回复截止（月 日）
+
+%% --- 机构信息 ---
+\newcommand{\Headquarters}{Frontier I Colony}     % 总部所在地
+\newcommand{\FrontierOne}{Frontier1}              % 页脚机构名后缀
+\newcommand{\OrgTel}{UC-001-7892}                 % 电话
+\newcommand{\OrgEmail}{admin@snri-f91.uc}         % 邮箱
+%% ============================================================
+
+\begin{document}
+
+\SNRIletter
+
+\end{document}

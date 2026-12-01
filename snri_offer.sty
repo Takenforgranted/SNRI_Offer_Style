@@ -1,0 +1,94 @@
+%% =====================================================================
+%%  snri_offer.sty  --  SNRI 录用函版式引擎
+%%  说明：所有坐标以 A4 纸张左上角为原点，单位 mm，y 轴向下。
+%%        正文文字全部为真实可选中文字；位图仅包含纸纹与 4 枚 logo。
+%% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{snri_offer}[2026/12/01 v1.0 SNRI offer letter layout]
+
+\RequirePackage{fontspec}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{xcolor}
+\usetikzlibrary{calc}
+
+%% ---------- 字体 ----------
+\setmainfont{Arial}
+%% 重体：Arial Bold 再叠加 embolden（对应原图“粗体 + 描边”的标签级字重）
+\newfontfamily\snriheavy{Arial}[BoldFont=Arial Bold, FakeBold=2.5]
+%% 中体：Arial Regular 轻微 embolden（对应原图“常规 + 细描边”的信息行字重）
+\newfontfamily\snrimed{Arial}[FakeBold=0.3]
+
+%% ---------- 资源路径 ----------
+\newcommand{\snriassets}{assets}
+\newcommand{\snriasset}[1]{\snriassets/#1}
+
+%% ---------- 内部工具 ----------
+\makeatletter
+\newsavebox{\snri@tb}
+%% \Stext{x}{y}{字号pt}{目标宽度mm}{内容}
+%% 以 (x,y) 为基线左端锚点放置文字，并把该行横向缩放到精确宽度
+%% （与原 HTML 版的 scaleX 贴合逻辑一致：换词后不会撑破版心）。
+\newcommand{\Stext}[5]{%
+  \node[anchor=base west,inner sep=0pt,outer sep=0pt] at (#1,#2) {%
+    \sbox{\snri@tb}{\fontsize{#3}{#3}\selectfont #5}%
+    \pgfmathsetmacro{\snri@k}{\strip@pt\dimexpr#4mm\relax/\strip@pt\wd\snri@tb}%
+    \scalebox{\snri@k}[1]{\usebox{\snri@tb}}};}
+%% \StextN{x}{y}{字号pt}{内容} —— 不做横向拉伸，按自然字宽排版
+\newcommand{\StextN}[4]{%
+  \node[anchor=base west,inner sep=0pt,outer sep=0pt] at (#1,#2)
+    {\fontsize{#3}{#3}\selectfont #4};}
+%% \Simg{x}{y}{宽mm}{高mm}{文件}
+\newcommand{\Simg}[5]{%
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt]
+    at (#1,#2) {\includegraphics[width=#3mm,height=#4mm]{\snriasset{#5}}};}
+\makeatother
+
+%% ---------- 整页组装 ----------
+\newcommand{\SNRIletter}{%
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm]
+  % 纸张底纹（含外框、刻度、分隔线与所有横线，取自原稿）
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt] at (0,0)
+    {\includegraphics[width=210mm,height=297mm]{\snriasset{paper.jpg}}};
+
+  % ---------------- 图形 ----------------
+  \Simg{10.40}{12.00}{103.27}{43.68}{wordmark.png}   % SNRI 字标 + 副标题
+  \Simg{177.81}{8.66}{14.36}{16.58}{emblem.png}      % 右上千鸟纹章
+  \Simg{10.90}{175.72}{42.59}{27.23}{badge.png}      % 红色 SNRI 徽标
+  \Simg{147.97}{255.17}{50.77}{18.56}{signature.png} % 手写签名
+
+  %% ---------------- 左栏 ----------------
+  \Stext{11.79}{76.23}{12.81}{16.34}{{{\snriheavy\bfseries \OfferCode}}}
+  \Stext{11.88}{84.77}{11.38}{42.72}{{{\snriheavy\bfseries APPOINTMENT LETTER}}}
+  \StextN{11.89}{97.39}{14.43}{{{\snrimed \RecipientName}}}
+  \StextN{11.89}{108.16}{14.34}{{{\snrimed \RecipientTitle}}}
+  \StextN{11.76}{118.92}{14.72}{{{\snrimed \RecipientCity}}}
+  \Stext{11.91}{125.61}{14.70}{42.84}{{{\snrimed \RecipientPostal}}}
+  \Stext{11.79}{136.50}{14.72}{27.98}{{{\snrimed \RecipientRegion}}}
+  \Stext{11.52}{269.03}{9.43}{45.94}{{{\bfseries SNRI Headquarters,\FrontierOne}}}
+  \Stext{11.54}{278.93}{12.33}{28.60}{{{\bfseries Tel: \OrgTel}}}
+  \Stext{11.89}{284.75}{10.72}{43.34}{{{\bfseries Email: \OrgEmail}}}
+
+  %% ---------------- 正文 ----------------
+  \StextN{72.56}{79.20}{15.39}{{{\bfseries \Greeting}}}
+  \StextN{72.31}{90.71}{12.45}{It is our pleasure to invite you to work as a \MakeLowercase{\RecipientTitle} at the}
+  \Stext{72.43}{98.50}{12.32}{113.17}{Strategic Naval Research Institute. Your professional skills}
+  \Stext{72.43}{106.30}{12.32}{101.53}{meet our requirements for the Formula Project team.}
+  \Stext{72.43}{121.89}{12.45}{120.35}{You will be based in \RecipientCity, responsible for mobile}
+  \Stext{72.44}{129.69}{12.45}{107.97}{suit technical support and equipment management, and}
+  \Stext{72.31}{137.49}{12.32}{108.84}{cooperate with our headquarters at \Headquarters, L4}
+  \Stext{72.44}{145.28}{12.32}{116.27}{Lagrange Point. You shall report for duty on \ReportDate.}
+  \Stext{72.31}{153.08}{12.45}{102.77}{We will offer complete benefits and technical support.}
+  \Stext{72.45}{171.27}{12.32}{111.93}{Please reply to confirm your attendance before \ReplyDate}
+  \Stext{72.43}{179.07}{12.33}{120.73}{\OfferCode. This document is confidential. Feel free to contact us}
+  \Stext{72.32}{186.86}{12.32}{48.66}{if you have any questions.}
+  \Stext{72.31}{202.45}{12.33}{35.17}{Welcome to SNRI.}
+  \Stext{72.44}{218.05}{12.32}{18.33}{Sincerely,}
+
+
+  %% ---------------- 右下角机构名 ----------------
+  \Stext{131.25}{282.77}{12.32}{69.46}{Strategic Naval Research Institute\textregistered}
+
+\end{scope}
+\end{tikzpicture}}

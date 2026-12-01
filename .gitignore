@@ -5,6 +5,16 @@ crops/
 *.bak
 *_before.html
 
+# ---- LaTeX 编译中间文件 ----
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+
 # ---- 系统与编辑器 ----
 Thumbs.db
 desktop.ini
@@ -12,6 +22,9 @@ desktop.ini
 .vscode/
 .idea/
 ~$*
+
+# ---- 工作区元数据（不进版本库）----
+.workbuddy/
 
 # ---- 字体源文件（体积大，按需单独管理）----
 *.otf
