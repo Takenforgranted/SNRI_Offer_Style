@@ -1,4 +1,4 @@
-<p align="right"><sub><i>Katsuragi Lilja, with her Mom Katsuragi Misato, will return in Mobile Suit Gundam: Hathaway's Flash III</i></sub></p>
+<p align="right"><sub><i>Katsuragi Lilja, with her Mom Katsuragi Misato, will return in Mobile Suit Gundam F91 (2030 TV Anime) Season 1</i></sub></p>
 
 # SNRI 录用函 · LaTeX 模板
 
